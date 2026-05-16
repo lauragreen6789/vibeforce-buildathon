@@ -1,0 +1,63 @@
+<template>
+    <article class="slds-card">
+        <div class="slds-card__header slds-grid">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__figure">
+                    <lightning-icon icon-name="standard:lead" size="small" alternative-text="Lead"></lightning-icon>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title">
+                        <span class="slds-text-heading_small">Lead Routing Dashboard</span>
+                    </h2>
+                    <p class="slds-text-body_small slds-m-top_xx-small">
+                        Routed leads appear here after the Lead Routing flow updates status.
+                    </p>
+                </div>
+                <div class="slds-no-flex">
+                    <template if:true={loading}>
+                        <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                    </template>
+                    <lightning-button-icon
+                        icon-name="utility:refresh"
+                        alternative-text="Refresh"
+                        title="Refresh"
+                        onclick={handleRefresh}
+                        disabled={loading}
+                    ></lightning-button-icon>
+                </div>
+            </header>
+        </div>
+        <div class="slds-card__body slds-card__body_inner">
+            <template if:true={error}>
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                    <span class="slds-assistive-text">error</span>
+                    <h2>{errorMessage}</h2>
+                </div>
+            </template>
+            <template if:true={hasLeads}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={leads}
+                    columns={columns}
+                    hide-checkbox-column
+                ></lightning-datatable>
+            </template>
+            <template if:true={isEmpty}>
+                <div class="slds-illustration slds-illustration_small">
+                    <div class="slds-text-longform slds-text-align_center">
+                        <h3 class="slds-text-heading_small">No routed leads yet</h3>
+                        <p class="slds-text-body_regular">
+                            Create or route leads with a region to see them in this dashboard.
+                        </p>
+                    </div>
+                </div>
+            </template>
+        </div>
+        <footer class="slds-card__footer">
+            <p class="slds-text-body_small slds-text-color_weak">
+                Showing up to 50 most recent routed leads.
+            </p>
+        </footer>
+    </article>
+</template>
+
